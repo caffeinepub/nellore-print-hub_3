@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Primary: Bold Red — #e60023 → oklch(0.511 0.258 25.5) */
+    --primary: 0.511 0.258 25.5;
+    --primary-foreground: 1 0 0;
+
+    /* WhatsApp green */
+    --whatsapp: 0.726 0.182 145.7;
+
+    /* Dark ink */
+    --ink: 0.12 0.01 260;
+    --ink-mid: 0.22 0.01 260;
+
+    /* Background: warm off-white */
+    --background: 0.975 0.004 90;
+    --foreground: 0.18 0.01 260;
+
+    /* Card: white */
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.01 260;
+
+    /* Popover */
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.01 260;
+
+    /* Secondary: light warm grey */
+    --secondary: 0.96 0.005 90;
+    --secondary-foreground: 0.22 0.01 260;
+
+    /* Muted */
+    --muted: 0.94 0.006 90;
+    --muted-foreground: 0.52 0.01 260;
+
+    /* Accent: deep red tint */
+    --accent: 0.95 0.015 25;
+    --accent-foreground: 0.511 0.258 25.5;
+
+    /* Destructive */
+    --destructive: 0.511 0.258 25.5;
+    --destructive-foreground: 1 0 0;
+
+    /* Border & Input */
+    --border: 0.88 0.008 90;
+    --input: 0.88 0.008 90;
+    --ring: 0.511 0.258 25.5;
+
+    /* Charts */
+    --chart-1: 0.511 0.258 25.5;
+    --chart-2: 0.6 0.118 184.7;
+    --chart-3: 0.4 0.07 227.4;
+    --chart-4: 0.83 0.189 84.4;
+    --chart-5: 0.77 0.188 70.1;
+
+    /* Sidebar */
+    --sidebar: 0.14 0.01 260;
+    --sidebar-foreground: 0.97 0.004 90;
+    --sidebar-primary: 0.511 0.258 25.5;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.22 0.01 260;
+    --sidebar-accent-foreground: 0.97 0.004 90;
+    --sidebar-border: 0.28 0.01 260;
+    --sidebar-ring: 0.511 0.258 25.5;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Cabinet Grotesk", system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer utilities {
+  .section-padding {
+    @apply px-4 py-16 md:px-8 lg:px-16;
+  }
+
+  .container-max {
+    @apply max-w-6xl mx-auto;
+  }
+
+  .gradient-red-overlay {
+    background: linear-gradient(
+      135deg,
+      oklch(0.12 0.01 260 / 0.85) 0%,
+      oklch(0.511 0.258 25.5 / 0.6) 50%,
+      oklch(0.12 0.01 260 / 0.9) 100%
+    );
+  }
+
+  .text-brand-red {
+    color: oklch(var(--primary));
+  }
+
+  .bg-brand-red {
+    background-color: oklch(var(--primary));
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground font-bold px-6 py-3 rounded hover:opacity-90 transition-all duration-200 inline-flex items-center gap-2;
+  }
+
+  .btn-whatsapp {
+    background-color: oklch(var(--whatsapp));
+    @apply text-white font-bold px-6 py-3 rounded hover:opacity-90 transition-all duration-200 inline-flex items-center gap-2;
+  }
+
+  .card-service {
+    @apply bg-card rounded-lg p-6 shadow-sm border border-border hover:shadow-md transition-shadow duration-200;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold mb-2;
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+
+  .section-subtitle {
+    @apply text-muted-foreground text-lg mb-10;
+  }
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Star rating styles */
+.star-btn {
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.star-btn:hover {
+  transform: scale(1.15);
+}
